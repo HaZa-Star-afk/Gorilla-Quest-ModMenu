@@ -1,1 +1,114 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gilla Quest Menu</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#090d16;color:white;
+  font-family:Arial,sans-serif;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+}
+.menu{
+  width:min(92%,430px);background:#141c2b;
+  border:2px solid #35e5a0;border-radius:22px;
+  padding:20px;box-shadow:0 0 35px #35e5a044;
+}
+.header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:23px;margin:0;color:#35e5a0}
+small{color:#9eacc0}
+.tabs{display:flex;gap:8px;margin:22px 0 15px}
+button{
+  border:0;border-radius:10px;padding:12px;
+  background:#26344a;color:white;font-weight:bold;
+  cursor:pointer;
+}
+.tabs button{flex:1}
+button.active{background:#35e5a0;color:#07130e}
+.panel{display:none}
+.panel.active{display:block}
+.item{
+  background:#202c40;padding:14px;margin:10px 0;
+  border-radius:12px;display:flex;
+  align-items:center;justify-content:space-between;
+}
+.item span{font-weight:bold}
+.switch{width:48px;height:26px;background:#536176;
+  border-radius:30px;position:relative;cursor:pointer}
+.switch:after{
+  content:"";position:absolute;width:20px;height:20px;
+  background:white;border-radius:50%;top:3px;left:3px;
+  transition:.2s
+}
+.switch.on{background:#35e5a0}
+.switch.on:after{left:25px}
+input[type=range]{width:100%;accent-color:#35e5a0}
+input[type=color]{width:55px;height:35px;border:0;background:none}
+.note{font-size:12px;color:#91a0b5;text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="menu">
+  <div class="header">
+    <div>
+      <h1>GILLA QUEST</h1>
+      <small>STANDALONE MENU • V1.0</small>
+    </div>
+    <button onclick="document.querySelector('.menu').style.display='none'">✕</button>
+  </div>
+
+  <div class="tabs">
+    <button class="active" onclick="tab('home',this)">HOME</button>
+    <button onclick="tab('visuals',this)">VISUALS</button>
+    <button onclick="tab('settings',this)">SETTINGS</button>
+  </div>
+
+  <section id="home" class="panel active">
+    <h3>Welcome back 👋</h3>
+    <div class="item"><span>Menu Status</span><b style="color:#35e5a0">READY</b></div>
+    <div class="item"><span>Interface Effects</span><div class="switch" onclick="toggle(this)"></div></div>
+    <div class="item"><span>Button Sounds</span><div class="switch" onclick="toggle(this)"></div></div>
+    <p class="note">Standalone interface prototype. Not connected to Gorilla Tag.</p>
+  </section>
+
+  <section id="visuals" class="panel">
+    <h3>Appearance</h3>
+    <div class="item"><span>Menu Glow</span><div class="switch on" onclick="toggle(this)"></div></div>
+    <div class="item"><span>Animated Background</span><div class="switch" onclick="toggle(this)"></div></div>
+    <div class="item">
+      <span>Menu Color</span>
+      <input type="color" value="#35e5a0" id="color" onchange="changeColor(this.value)">
+    </div>
+  </section>
+
+  <section id="settings" class="panel">
+    <h3>Menu Settings</h3>
+    <div class="item"><span>Interface Scale</span></div>
+    <input type="range" min="70" max="130" value="100" oninput="document.querySelector('.menu').style.transform='scale('+this.value/100+')'">
+    <div class="item"><span>Haptic Feedback</span><div class="switch" onclick="toggle(this)"></div></div>
+    <div class="item"><span>Dark Theme</span><div class="switch on" onclick="toggle(this)"></div></div>
+  </section>
+</div>
+
+<script>
+function tab(id,button){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+}
+function toggle(el){el.classList.toggle('on')}
+function changeColor(color){
+  document.querySelector('h1').style.color=color;
+  document.querySelector('.menu').style.borderColor=color;
+  document.querySelector('.menu').style.boxShadow='0 0 35px '+color+'55';
+  document.querySelectorAll('button.active').forEach(b=>{
+    b.style.background=color;
+  });
+}
+</script>
+</body>
+</html>
