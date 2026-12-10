@@ -1,9 +1,0 @@
-
-{
-  "name": "gilla-quest-menu",
-  "version": "1.0.0",
-  "description": "Standalone Quest menu prototype",
-  "scripts": {
-    "build": "echo Build setup ready"
-  }
-}
